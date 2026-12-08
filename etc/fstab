@@ -1,0 +1,12 @@
+
+# root
+UUID=X / ext4 rw,noatime 0 1
+
+# efi part
+UUID=X /boot vfat rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro 0 2
+
+# ma swap
+UUID=X none swap defaults 0 0
+
+# second disk
+UUID=X /mnt/data ext4 rw,noatime,nofail,x-gvfs-show,x-gvfs-name=Δίσκος 0 2
