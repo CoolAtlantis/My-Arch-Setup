@@ -1,0 +1,132 @@
+// -*- mode: jsonc -*-
+{
+    "position": "top",
+    "height": 32,
+    "layer": "top",
+    "spacing": 4,
+    "modules-left": [
+        "group/traydrawer",
+        "hyprland/workspaces"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "privacy",
+        "pulseaudio",
+        "memory"
+    ],
+    "hyprland/workspaces": {
+        "format": "{name}",
+        "tooltip": false
+    },
+    "tray": {
+        "spacing": 10
+    },
+    "clock": {
+        "format": "{:L%d/%m/%Y %I:%M%p}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>",
+        "locale": "el_GR.UTF-8",
+        "calendar": {
+                    "mode"          : "year",
+                    "mode-mon-col"  : 3,
+                    "weeks-pos"     : "right",
+                    "on-scroll"     : 1,
+                    "format": {
+                              "months":     "<span color='#ffead3'><b>{}</b></span>",
+                              "days":       "<span color='#ecc6d9'><b>{}</b></span>",
+                              "weeks":      "<span color='#99ffdd'><b>W{}</b></span>",
+                              "weekdays":   "<span color='#ffcc66'><b>{}</b></span>",
+                              "today":      "<span color='#ff6699'><b><u>{}</u></b></span>"
+                              }
+                    },
+        "actions":  {
+                    "on-click-right": "mode",
+                    "on-scroll-up": "shift_up",
+                    "on-scroll-down": "shift_down"
+                    }
+    },
+    "cpu": {
+        "format": "{usage}% ",
+        "interval": 5,
+        "tooltip": true,
+        "states": {
+            "warn": 80,
+            "critical": 90
+        }
+    },
+    "memory": {
+        "format": "{}% ",
+        "interval": 5,
+        "states": {
+            "warn": 80,
+            "critical": 90
+        }
+    },
+    "pulseaudio": {
+        "format": "{volume}% {icon}",
+        "format-bluetooth": "{volume}% {icon}",
+        "format-bluetooth-muted": "Σίγαση ",
+        "format-muted": "Σίγαση ",
+        "scroll-step": 5,
+        "format-icons": {
+            "default": [
+                "",
+                "",
+                ""
+            ]
+        },
+        "on-click": "pavucontrol",
+        "on-click-right": "paplay /home/atlantis/.local/share/sounds/freedesktop/stereo/audio-volume-change.oga"
+    },
+    "group/traydrawer": {
+        "orientation": "horizontal",
+        "drawer": {
+            "transition-duration": 500,
+            "children-class": "tray-child",
+            "transition-left-to-right": true,
+            "click-to-reveal": true
+        },
+        "modules": [
+            "custom/tray-button",
+            "tray",
+            "custom/exit-button",
+            "custom/restart-waybar"
+        ]
+    },
+    "custom/tray-button": {
+        "format": "󰫣",
+        "tooltip": false
+    },
+    "custom/exit-button": {
+        "format": "󰐥",
+        "tooltip": false,
+        "tooltip-format": "Middle click",
+        "on-click-middle": "hyprshutdown --post-cmd 'shutdown now'"
+    },
+
+    "custom/restart-waybar": {
+        "format": "",
+        "on-click": "killall -SIGUSR2 waybar",
+        "on-click-middle": "hyprshutdown --post-cmd 'reboot'",
+        "tooltip": false
+    },
+
+    "privacy": {
+        "icon-spacing": 10,
+        "icon-size": 12,
+        "transition-duration": 250,
+        "modules": [
+            {
+                "type": "screenshare",
+                "tooltip" :true,
+                "tooltip-icon-size": 16
+            },
+            {
+                "type": "audio-in",
+                "tooltip": true,
+                "tooltip-icon-size": 16
+            }
+        ]
+    }
+}
