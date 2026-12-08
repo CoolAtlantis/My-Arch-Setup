@@ -1,0 +1,114 @@
+* {
+    font-family: "Fira Mono", "Symbols Nerd Font";
+    font-size: 13px;
+}
+
+window#waybar {
+    background-color: rgba(18, 18, 20, 0.5);
+    color: #ffffff;
+ /*   border-bottom: 2px solid rgba(112, 137, 158, 0.333); */
+}
+
+#workspaces {
+    background-color: transparent;
+}
+
+#workspaces button {
+    all: unset;
+    padding: 0 10px;
+    color: rgba(255, 255, 255, 0.305);
+}
+
+#workspaces button.active {
+    color: rgb(255, 255, 255);
+}
+
+#workspaces button.urgent {
+    color:rgb(213, 21, 21);
+}
+
+#clock {
+    background-color: transparent;
+    transition: all 0.25s ease;
+    padding: 0 15px;
+}
+
+#cpu {
+    background-color: transparent;
+    color: #FFFFFF;
+    transition: all 0.25s ease;
+    padding: 0 15px;
+}
+
+#cpu.warn {
+    color: #fa9601;
+}
+
+#cpu.critical {
+    color:  #5f0505;
+}
+
+#memory {
+    background-color: transparent;
+    transition: all 0.25s ease;
+    padding: 0 15px;
+}
+
+#memory.warn {
+    color: #fa9601;
+}
+
+#memory.critical {
+    color:  #5f0505;
+}
+
+#pulseaudio {
+    background-color: transparent;
+    color: #FFFFFF;
+    transition: all 0.25s ease;
+    padding: 0 15px;
+}
+
+#tray {
+    background-color: transparent;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+#custom-tray-button {
+    font-size: 18px;
+    color: white;
+    background-color: transparent;
+    margin-left: 10px;
+    margin-right: 5px;
+    transition: all 0.25s ease;
+}
+
+#custom-tray-button:hover {
+    transition: all 0.25s ease;
+    color: rgb(0, 170, 170);
+}
+
+#custom-exit-button {
+    font-size: 18px;
+    color:rgb(255, 255, 255);
+    margin-left: 0px;
+    margin-right: 0px;
+}
+
+#custom-exit-button:hover {
+    font-size: 18px;
+    transition: all 0.25s ease;
+    color:rgb(213, 21, 21)
+}
+
+#custom-restart-waybar {
+    margin-left: 10px;
+    font-size: 17px;
+    color: rgb(255, 255, 255)
+}
+
+#custom-restart-waybar:hover {
+    color:#fa9601;
+    transition: all 0.25s ease;
+}
