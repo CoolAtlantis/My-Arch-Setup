@@ -1,0 +1,47 @@
+{
+  "modules": [
+    "title",
+    "kernel",
+    "uptime",
+    "memory",
+    "swap",
+    {
+      "type": "disk",
+      "key": "Disk",
+      "format": "{size-used} / {size-total} ({size-percentage})"
+    },
+    {
+      "type": "disk",
+      "key": "System Age",
+      "folders": "/",
+      "format": "{days} days"
+    }
+  ],
+  "logo": {
+    "type": "auto",
+    "source": "~/.config/fastfetch/image.png",
+    "width": null,
+    "height": null,
+    "padding": {
+      "top": 0,
+      "left": 1,
+      "bottom": 0,
+      "right": 1
+    }
+  },
+  "display": {
+    "color": {
+      "keys": "light_black",
+      "title": "light_black",
+      "output": "default",
+      "separator": "light_black"
+    },
+    "percent": {
+      "color": {
+        "green" : "90",
+        "yellow" : "90",
+        "red" : "90"
+      }
+    }
+  }
+}
