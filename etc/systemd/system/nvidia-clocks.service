@@ -1,0 +1,13 @@
+[Unit]
+Description=Hi
+Requires=nvidia-persistenced.service
+After=nvidia-persistenced.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/nvidia-smi -lgc 1001,2595
+ExecStart=/usr/bin/nvidia-smi -lmc 5001,8501
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
